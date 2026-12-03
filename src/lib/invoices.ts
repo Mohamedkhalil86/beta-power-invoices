@@ -1,7 +1,7 @@
 import { getSupabaseBrowserClient } from "./supabase-browser";
 import { supabasePublishableKey, supabaseUrl } from "./supabase-config";
 
-export type InvoiceItem = { id: string; name: string; quantity: number; price: number; itemDiscountPercent?: number; lineTotal?: number };
+export type InvoiceItem = { id: string; name: string; quantity: number; price: number; saleUnit?: "meter" | "roll"; itemDiscountPercent?: number; lineTotal?: number };
 export type Invoice = { id: string; number: string; client: string; items: InvoiceItem[]; date: string; total: number; creator: string; subtotal?: number; invoiceDiscountPercent?: number; invoiceDiscountAmount?: number };
 
 export const isSupabaseConfigured = Boolean(supabaseUrl && supabasePublishableKey);

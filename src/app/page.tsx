@@ -9,7 +9,7 @@ import companyLogo from "../WhatsApp Image 2026-11-18 at 3.39.14 PM.jpeg";
 import InvoiceTemplate from "./InvoiceTemplate";
 import { getSupabaseBrowserClient } from "@/lib/supabase-browser";
 import Link from "next/link";
-import { fetchProducts, type Product } from "@/lib/products";
+import { fetchProducts, saleUnitLabel, type Product, type SaleUnit } from "@/lib/products";
 import { deleteCloudInvoice, fetchCloudInvoices, isSupabaseConfigured, saveCloudInvoice, updateCloudInvoice, type Invoice, type InvoiceItem } from "@/lib/invoices";
 
 const STORAGE_KEY = "beta-power-invoices-v1";
@@ -23,8 +23,8 @@ const localDateParts = (value: string) => {
   const date = new Date(value);
   return Number.isNaN(date.getTime()) ? null : { year: date.getFullYear(), month: date.getMonth() + 1, day: date.getDate() };
 };
-type InvoiceFormItem = Omit<InvoiceItem, "quantity" | "price"> & { quantity: number | ""; price: number | ""; itemDiscountPercent: number | "" };
-const newItem = (): InvoiceFormItem => ({ id: crypto.randomUUID(), name: "", quantity: "", price: "", itemDiscountPercent: 0 });
+type InvoiceFormItem = Omit<InvoiceItem, "quantity" | "price" | "saleUnit"> & { quantity: number | ""; price: number | ""; saleUnit: SaleUnit | ""; itemDiscountPercent: number | "" };
+const newItem = (): InvoiceFormItem => ({ id: crypto.randomUUID(), name: "", quantity: "", price: "", saleUnit: "", itemDiscountPercent: 0 });
 
 export default function Home() {
   const router = useRouter();
@@ -75,7 +75,7 @@ export default function Home() {
     void load();
     return () => { active = false; };
   }, []);
-  useEffect(() => { void fetchProducts().then(setProducts).catch(() => undefined); }, []);
+  useEffect(() => { let active = true; void fetchProducts().then((rows) => { if (active) setProducts(rows); }).catch((loadError) => { if (active) toast.error(`Could not load products from Supabase: ${loadError instanceof Error ? loadError.message : "Unknown error"}`); }); return () => { active = false; }; }, []);
   useEffect(() => {
     if (ready && !isSupabaseConfigured) localStorage.setItem(STORAGE_KEY, JSON.stringify(invoices));
   }, [invoices, ready]);
@@ -98,10 +98,18 @@ export default function Home() {
   const draftSubtotal = items.reduce((sum, item) => sum + Number(item.quantity || 0) * Number(item.price || 0) * (1-Number(item.itemDiscountPercent||0)/100), 0);
   const draftDiscount = draftSubtotal * Number(invoiceDiscountPercent || 0) / 100;
   const draftTotal = draftSubtotal - draftDiscount;
-  const updateItem = (id: string, key: "name" | "quantity" | "price" | "itemDiscountPercent", value: string) => setItems((current) => current.map((item) => {
+  const updateItem = (id: string, key: "name" | "quantity" | "price" | "saleUnit" | "itemDiscountPercent", value: string) => setItems((current) => current.map((item) => {
     if (item.id !== id) return item;
     if (key === "name") return { ...item, name: value };
+    if (key === "saleUnit") return { ...item, saleUnit: value as SaleUnit | "" };
     return { ...item, [key]: value === "" ? "" : Number(value) };
+  }));
+  const selectProduct = (id: string, name: string) => setItems((current) => current.map((item) => {
+    if (item.id !== id) return item;
+    const product = products.find((candidate) => candidate.name === name);
+    return product
+      ? { ...item, name, price: product.price, saleUnit: product.saleUnit }
+      : { ...item, name, saleUnit: "" };
   }));
   const resetForm = () => { setClient(""); setItems([newItem()]); setInvoiceDiscountPercent(0); setError(""); setEditingInvoice(null); setCreating(false); };
   const startCreate = () => { resetForm(); setCreating(true); };
@@ -109,16 +117,39 @@ export default function Home() {
     setSelected(null);
     setEditingInvoice(invoice);
     setClient(invoice.client);
-    setItems(invoice.items.map((item) => ({ ...item, itemDiscountPercent: item.itemDiscountPercent ?? 0 })));
+    setItems(invoice.items.map((item) => ({ ...item, saleUnit: item.saleUnit ?? "", itemDiscountPercent: item.itemDiscountPercent ?? 0 })));
     setInvoiceDiscountPercent(invoice.invoiceDiscountPercent ?? 0);
     setError("");
     setCreating(true);
   };
 
   const createInvoice = async () => {
+    const legacyUnitlessItems = new Map(editingInvoice?.items.filter((item) => !item.saleUnit).map((item) => [item.id, item]) ?? []);
+    const hasNewUnitlessLine = items.some((item) => {
+      if (item.saleUnit) return false;
+      const historical = legacyUnitlessItems.get(item.id);
+      return !historical
+        || item.name !== historical.name
+        || Number(item.quantity) !== historical.quantity
+        || Number(item.price) !== historical.price
+        || Number(item.itemDiscountPercent || 0) !== Number(historical.itemDiscountPercent || 0);
+    });
+    if (hasNewUnitlessLine) {
+      setError("اختر منتجًا من القائمة أو حدد وحدة البيع (متر أو لفة) لكل صنف جديد.");
+      return;
+    }
+    const previousItems = new Map(editingInvoice?.items.map((item) => [item.id, item]) ?? []);
+    const hasInvalidRollCount = items.some((item) => {
+      if (item.saleUnit !== "roll" || item.quantity === "" || Number(item.quantity) <= 0 || Number.isInteger(Number(item.quantity))) return false;
+      return Number(item.quantity) !== previousItems.get(item.id)?.quantity;
+    });
+    if (hasInvalidRollCount) {
+      setError("كمية المنتج المباع باللفة يجب أن تكون عدد لفات صحيحًا.");
+      return;
+    }
     const validItems: InvoiceItem[] = items
       .filter((item) => item.name.trim() && item.quantity !== "" && Number(item.quantity) > 0 && item.price !== "" && Number(item.price) >= 0)
-      .map((item) => { const itemDiscountPercent=Number(item.itemDiscountPercent||0); const quantity=Number(item.quantity), price=Number(item.price); return { ...item, quantity, price, itemDiscountPercent, lineTotal: quantity*price*(1-itemDiscountPercent/100) }; });
+      .map((item) => { const itemDiscountPercent=Number(item.itemDiscountPercent||0); const quantity=Number(item.quantity), price=Number(item.price); const { saleUnit, ...snapshot } = item; return { ...snapshot, ...(saleUnit ? { saleUnit } : {}), quantity, price, itemDiscountPercent, lineTotal: quantity*price*(1-itemDiscountPercent/100) }; });
     if (!client.trim()) { setError("يرجى إدخال اسم العميل أو الجهة."); return; }
     if (!validItems.length) { setError("أضف صنفًا واحدًا على الأقل مع الكمية والسعر."); return; }
     const subtotal = validItems.reduce((sum, item) => sum + (item.lineTotal ?? item.quantity*item.price), 0);
@@ -278,7 +309,31 @@ export default function Home() {
       {selectedInvoiceIds.length > 0 && <div className="date-filter"><strong>{selectedInvoiceIds.length} فاتورة محددة</strong><button className="danger-button" type="button" onClick={() => { setBulkDeleteIds(selectedInvoiceIds); setPendingDelete(invoices.find((inv) => inv.id === selectedInvoiceIds[0]) ?? null); }}>حذف المحدد</button><button className="secondary" type="button" onClick={() => setSelectedInvoiceIds([])}>إلغاء التحديد</button></div>}{filtered.length ? <div className="table-wrap"><table><thead><tr><th aria-label="Select invoice"></th><th>رقم الفاتورة</th><th>العميل</th><th>التاريخ</th><th>الإجمالي</th><th>الحالة</th><th>الإجراءات</th></tr></thead><tbody>{filtered.map((inv) => <tr key={inv.id}><td><input type="checkbox" aria-label={`تحديد الفاتورة ${inv.number}`} checked={selectedInvoiceIds.includes(inv.id)} onChange={(event) => setSelectedInvoiceIds((current) => event.target.checked ? [...current, inv.id] : current.filter((id) => id !== inv.id))}/></td><td className="inv-id">{inv.number}</td><td className="client-cell">{inv.client}</td><td className="date-cell">{dateFmt(inv.date)}</td><td className="amount">{fmt(inv.total)}</td><td><span className="status"><Check size={13}/> مكتملة</span></td><td><div className="actions"><button className="icon-btn" title="عرض الفاتورة" aria-label="عرض الفاتورة" onClick={() => setSelected(inv)}><Eye size={16}/></button><button className="icon-btn" title="مشاركة PDF عبر واتساب" aria-label="مشاركة PDF عبر واتساب" disabled={sharing} onClick={() => void shareInvoicePdf(inv)}><MessageCircle size={16}/></button><button className="icon-btn" title="تعديل الفاتورة" aria-label="تعديل الفاتورة" onClick={() => startEdit(inv)}><Pencil size={15}/></button><button className="icon-btn" title="حذف الفاتورة" aria-label="حذف الفاتورة" onClick={() => { setDeletePassword(""); setDeleteError(""); setBulkDeleteIds([]); setPendingDelete(inv); }}><Trash2 size={15}/></button></div></td></tr>)}</tbody></table></div> : <div className="empty"><FileText className="empty-icon" size={34}/><div>{search ? "لا توجد فواتير تطابق بحثك." : ready ? "لا توجد فواتير حتى الآن. ابدأ بإنشاء فاتورتك الأولى." : "جارٍ تحميل الفواتير..."}</div></div>}
     </section>
 
-    {creating && <div className="overlay" onMouseDown={(e) => { if (e.target === e.currentTarget) resetForm(); }}><section className="modal" role="dialog" aria-modal="true" aria-labelledby="create-title"><div className="modal-head"><h2 id="create-title">{editingInvoice ? "تعديل الفاتورة" : "إنشاء فاتورة جديدة"}</h2><button className="close" onClick={resetForm} aria-label="إغلاق"><X size={20}/></button></div><div className="modal-body"><label className="field-label" htmlFor="client">اسم العميل / الجهة</label><input id="client" className="text-input" value={client} onChange={(e) => setClient(e.target.value)} placeholder="أدخل اسم العميل أو الجهة" autoFocus/><div className="items-title"><span>الأصناف</span><button className="add-line" onClick={() => setItems((current) => [...current, newItem()])}><Plus size={15}/> إضافة صنف</button></div><div className="item-head"><span>اسم الصنف</span><span>الكمية</span><span>سعر الوحدة</span><span style={{textAlign:"center"}}>الإجمالي</span><span/></div>{items.map((item) => <div className="item-row" key={item.id}><input className="text-input" value={item.name} placeholder="اسم الصنف" aria-label="اسم الصنف" list={`products-${item.id}`} onChange={(e) => { updateItem(item.id,"name",e.target.value); const match=products.find((p)=>p.name===e.target.value); if(match) updateItem(item.id,"price",String(match.price)); }}/><datalist id={`products-${item.id}`}>{products.map((p)=><option key={p.id} value={p.name}>{fmt(p.price)}</option>)}</datalist><input className="text-input" type="number" min="1" placeholder="الكمية" value={item.quantity} onChange={(e) => updateItem(item.id,"quantity",e.target.value)} aria-label="الكمية"/><input className="text-input" type="number" min="0" step="0.01" placeholder="سعر الوحدة" value={item.price} onChange={(e) => updateItem(item.id,"price",e.target.value)} aria-label="سعر الوحدة"/><input className="text-input" type="number" min="0" max="100" step="0.01" placeholder="خصم %" value={item.itemDiscountPercent} onChange={(e) => updateItem(item.id,"itemDiscountPercent",e.target.value)} aria-label="خصم الصنف %"/><div className="item-total">{fmt(Number(item.quantity || 0) * Number(item.price || 0) * (1-Number(item.itemDiscountPercent||0)/100))}</div><button className="remove" onClick={() => setItems((current) => current.length > 1 ? current.filter((x) => x.id !== item.id) : current)} aria-label="حذف الصنف"><X size={16}/></button></div>)}<div className="grand"><span>المجموع الفرعي</span><strong>{fmt(draftSubtotal)}</strong></div><label className="field-label">خصم على إجمالي الفاتورة % <input className="text-input" type="number" min="0" max="100" value={invoiceDiscountPercent} onChange={(e)=>setInvoiceDiscountPercent(e.target.value===""?"":Number(e.target.value))}/></label><div className="grand"><span>قيمة الخصم: {fmt(draftDiscount)} — الصافي النهائي</span><strong>{fmt(draftTotal)}</strong></div>{error && <div className="error" role="alert">{error}</div>}</div><div className="modal-foot"><button className="primary" onClick={() => void createInvoice()}>{editingInvoice ? "حفظ التعديلات" : "حفظ الفاتورة"}</button><button className="secondary" onClick={resetForm}>إلغاء</button></div></section></div>}
+      {creating && <div className="overlay" onMouseDown={(event) => { if (event.target === event.currentTarget) resetForm(); }}><section className="modal invoice-form-modal" role="dialog" aria-modal="true" aria-labelledby="create-title">
+        <div className="modal-head"><h2 id="create-title">{editingInvoice ? "تعديل الفاتورة" : "إنشاء فاتورة جديدة"}</h2><button className="close" onClick={resetForm} aria-label="إغلاق"><X size={20}/></button></div>
+        <div className="modal-body">
+          <label className="field-label" htmlFor="client">اسم العميل / الجهة</label><input id="client" className="text-input" value={client} onChange={(event) => setClient(event.target.value)} placeholder="أدخل اسم العميل أو الجهة" autoFocus/>
+          <div className="items-title"><span>الأصناف</span><button className="add-line" onClick={() => setItems((current) => [...current, newItem()])}><Plus size={15}/> إضافة صنف</button></div>
+          <div className="item-head"><span>اسم الصنف</span><span>الكمية</span><span>الوحدة</span><span>سعر الوحدة</span><span style={{ textAlign: "center" }}>نسبة الخصم</span><span>الإجمالي</span><span/></div>
+          {items.map((item) => {
+            const catalogProduct = products.find((product) => product.name === item.name);
+            return <div className="item-row" key={item.id}>
+              <input className="text-input" value={item.name} placeholder="اسم الصنف" aria-label="اسم الصنف" list={`products-${item.id}`} onChange={(event) => selectProduct(item.id, event.target.value)}/>
+              <datalist id={`products-${item.id}`}>{products.map((product) => <option key={product.id} value={product.name}>{fmt(product.price)} ج.م / {saleUnitLabel(product.saleUnit)}</option>)}</datalist>
+              <input className="text-input" type="number" min={item.saleUnit === "meter" ? "0.01" : "1"} step={item.saleUnit === "meter" ? "0.01" : "1"} placeholder={item.saleUnit ? `الكمية (${saleUnitLabel(item.saleUnit)})` : "الكمية"} value={item.quantity} onChange={(event) => updateItem(item.id, "quantity", event.target.value)} aria-label={item.saleUnit ? `الكمية ${item.saleUnit === "meter" ? "بالمتر" : "باللفة"}` : "الكمية"}/>
+              <select className="text-input" value={item.saleUnit} disabled={Boolean(catalogProduct && item.saleUnit)} onChange={(event) => updateItem(item.id, "saleUnit", event.target.value)} aria-label="وحدة البيع"><option value="">اختر</option><option value="meter">متر</option><option value="roll">لفة</option></select>
+              <input className="text-input" type="number" min="0" step="0.01" placeholder={item.saleUnit ? `ج.م / ${saleUnitLabel(item.saleUnit)}` : "سعر الوحدة"} value={item.price} onChange={(event) => updateItem(item.id, "price", event.target.value)} aria-label="سعر الوحدة"/>
+              <input className="text-input" type="number" min="0" max="100" step="0.01" placeholder="خصم %" value={item.itemDiscountPercent} onChange={(event) => updateItem(item.id, "itemDiscountPercent", event.target.value)} aria-label="خصم الصنف %"/>
+              <div className="item-total">{fmt(Number(item.quantity || 0) * Number(item.price || 0) * (1 - Number(item.itemDiscountPercent || 0) / 100))}</div>
+              <button className="remove" onClick={() => setItems((current) => current.length > 1 ? current.filter((candidate) => candidate.id !== item.id) : current)} aria-label="حذف الصنف"><X size={16}/></button>
+            </div>;
+          })}
+          <div className="grand"><span>المجموع الفرعي</span><strong>{fmt(draftSubtotal)}</strong></div>
+          <label className="field-label">خصم على إجمالي الفاتورة % <input className="text-input" type="number" min="0" max="100" value={invoiceDiscountPercent} onChange={(event) => setInvoiceDiscountPercent(event.target.value === "" ? "" : Number(event.target.value))}/></label>
+          <div className="grand"><span>قيمة الخصم: {fmt(draftDiscount)} — الصافي النهائي</span><strong>{fmt(draftTotal)}</strong></div>{error && <div className="error" role="alert">{error}</div>}
+        </div>
+        <div className="modal-foot"><button className="primary" onClick={() => void createInvoice()}>{editingInvoice ? "حفظ التعديلات" : "حفظ الفاتورة"}</button><button className="secondary" onClick={resetForm}>إلغاء</button></div>
+      </section></div>}
 
         {pendingDelete && <div className="overlay" onMouseDown={(event) => { if (event.target === event.currentTarget) closeDeleteModal(); }}><section className="modal confirm-modal" role="alertdialog" aria-modal="true" aria-labelledby="delete-title" aria-describedby="delete-description"><div className="modal-head"><div className="confirm-heading"><div className="confirm-icon"><AlertTriangle size={22}/></div><div><h2 id="delete-title">تأكيد حذف الفاتورة</h2><p>أدخل كلمة مرور حسابك للمتابعة</p></div></div><button className="close" type="button" onClick={closeDeleteModal} disabled={deleting} aria-label="إغلاق"><X size={20}/></button></div><form className="delete-form" onSubmit={(event) => { event.preventDefault(); void removeInvoice(); }}><div className="modal-body"><p id="delete-description" className="confirm-copy">{bulkDeleteIds.length > 1 ? `سيتم حذف ${bulkDeleteIds.length} فواتير محددة.` : <>الفاتورة <strong>{pendingDelete.number}</strong> الخاصة بالعميل <strong>{pendingDelete.client}</strong></>}</p><label className="field-label delete-password-label" htmlFor="delete-password">كلمة المرور الحالية</label><input id="delete-password" className="text-input" type="password" autoComplete="current-password" autoFocus value={deletePassword} onChange={(event) => { setDeletePassword(event.target.value); setDeleteError(""); }} placeholder="أدخل كلمة مرور حسابك" aria-describedby={deleteError ? "delete-password-error" : undefined}/>{deleteError && <p id="delete-password-error" className="error delete-password-error" role="alert">{deleteError}</p>}</div><div className="modal-foot"><button className="danger-button" type="submit" disabled={deleting}>{deleting ? "جارٍ التحقق والحذف..." : "تأكيد وحذف"}</button><button className="secondary" type="button" disabled={deleting} onClick={closeDeleteModal}>إلغاء</button></div></form></section></div>}
 

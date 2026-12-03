@@ -1,6 +1,8 @@
 import Image from "next/image";
 import type { RefObject } from "react";
 import type { Invoice } from "@/lib/invoices";
+import { getInvoiceDiscountPercent } from "@/lib/invoice-discount";
+import { saleUnitLabel } from "@/lib/products";
 import { Facebook, MessageCircle, Phone } from "lucide-react";
 import companyLogo from "../WhatsApp Image 2026-11-18 at 3.39.14 PM.jpeg";
 
@@ -13,6 +15,7 @@ const amount = (value: number) => new Intl.NumberFormat("en-EG", {
   minimumFractionDigits: 2,
   maximumFractionDigits: 2,
 }).format(value || 0);
+const percent = (value: number) => new Intl.NumberFormat("en-EG", { maximumFractionDigits: 2 }).format(value);
 
 const arabicDate = (value: string) => new Intl.DateTimeFormat("ar-EG", {
   day: "numeric", month: "long", year: "numeric",
@@ -23,6 +26,8 @@ const englishDate = (value: string) => new Intl.DateTimeFormat("en-GB", {
 }).format(new Date(value));
 
 export default function InvoiceTemplate({ invoice, invoiceRef }: InvoiceTemplateProps) {
+  const discountPercent = getInvoiceDiscountPercent(invoice);
+
   return <article className="invoice-paper" ref={invoiceRef} dir="rtl">
     <header className="invoice-header">
       <div className="invoice-company">
@@ -61,8 +66,8 @@ export default function InvoiceTemplate({ invoice, invoiceRef }: InvoiceTemplate
       <thead><tr><th>الصنف</th><th>الكمية</th><th>سعر الوحدة</th><th>الإجمالي</th></tr></thead>
       <tbody>{invoice.items.map((item) => <tr key={item.id}>
         <td>{item.name}</td>
-        <td>{item.quantity}</td>
-        <td dir="ltr">{amount(item.price * (1-Number(item.itemDiscountPercent||0)/100))}</td>
+        <td>{item.quantity}{item.saleUnit ? ` ${saleUnitLabel(item.saleUnit)}` : ""}</td>
+        <td dir="ltr">{amount(item.price * (1-Number(item.itemDiscountPercent||0)/100))}{item.saleUnit && <small style={{ display: "block", marginTop: 3 }}>{`ج.م / ${saleUnitLabel(item.saleUnit)}`}</small>}</td>
         <td dir="ltr">{amount(item.lineTotal ?? item.price * item.quantity * (1-Number(item.itemDiscountPercent||0)/100))}</td>
       </tr>)}</tbody>
     </table>
@@ -70,6 +75,7 @@ export default function InvoiceTemplate({ invoice, invoiceRef }: InvoiceTemplate
     <section className="invoice-total-card">
       <div className="invoice-total-heading">
         <strong>الإجمالي النهائي</strong>
+        {discountPercent > 0 && <span>الخصم: {percent(discountPercent)}%</span>}
         <span>Total Amount</span>
       </div>
       <div className="invoice-total-amount">

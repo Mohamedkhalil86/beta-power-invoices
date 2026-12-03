@@ -1,0 +1,857 @@
+[
+  {
+    "id": "catalog-1",
+    "name": "كابل ألومنيوم 16 مم - خفيف",
+    "category": "كابلات ألومنيوم AL/PVC 0.6/1KV",
+    "price": 690,
+    "updatedAt": "2026-12-03T14:16:15.496Z"
+  },
+  {
+    "id": "catalog-2",
+    "name": "كابل ألومنيوم 16 مم - وسط",
+    "category": "كابلات ألومنيوم AL/PVC 0.6/1KV",
+    "price": 1289.99,
+    "updatedAt": "2026-12-03T14:16:15.496Z"
+  },
+  {
+    "id": "catalog-3",
+    "name": "كابل ألومنيوم 16 مم - تقيل",
+    "category": "كابلات ألومنيوم AL/PVC 0.6/1KV",
+    "price": 1583,
+    "updatedAt": "2026-12-03T14:16:15.496Z"
+  },
+  {
+    "id": "catalog-4",
+    "name": "كابل ألومنيوم 25 مم - خفيف",
+    "category": "كابلات ألومنيوم AL/PVC 0.6/1KV",
+    "price": 0,
+    "updatedAt": "2026-12-03T14:16:15.496Z"
+  },
+  {
+    "id": "catalog-5",
+    "name": "كابل ألومنيوم 25 مم - وسط",
+    "category": "كابلات ألومنيوم AL/PVC 0.6/1KV",
+    "price": 1604.99,
+    "updatedAt": "2026-12-03T14:16:15.496Z"
+  },
+  {
+    "id": "catalog-6",
+    "name": "كابل ألومنيوم 25 مم - تقيل",
+    "category": "كابلات ألومنيوم AL/PVC 0.6/1KV",
+    "price": 2309.99,
+    "updatedAt": "2026-12-03T14:16:15.496Z"
+  },
+  {
+    "id": "catalog-7",
+    "name": "كابل ألومنيوم 35 مم - خفيف",
+    "category": "كابلات ألومنيوم AL/PVC 0.6/1KV",
+    "price": 1658,
+    "updatedAt": "2026-12-03T14:16:15.496Z"
+  },
+  {
+    "id": "catalog-8",
+    "name": "كابل ألومنيوم 35 مم - وسط",
+    "category": "كابلات ألومنيوم AL/PVC 0.6/1KV",
+    "price": 2377.99,
+    "updatedAt": "2026-12-03T14:16:15.496Z"
+  },
+  {
+    "id": "catalog-9",
+    "name": "كابل ألومنيوم 35 مم - تقيل",
+    "category": "كابلات ألومنيوم AL/PVC 0.6/1KV",
+    "price": 2872.99,
+    "updatedAt": "2026-12-03T14:16:15.496Z"
+  },
+  {
+    "id": "catalog-10",
+    "name": "كابل ألومنيوم 50 مم - خفيف",
+    "category": "كابلات ألومنيوم AL/PVC 0.6/1KV",
+    "price": 0,
+    "updatedAt": "2026-12-03T14:16:15.496Z"
+  },
+  {
+    "id": "catalog-11",
+    "name": "كابل ألومنيوم 50 مم - وسط",
+    "category": "كابلات ألومنيوم AL/PVC 0.6/1KV",
+    "price": 0,
+    "updatedAt": "2026-12-03T14:16:15.496Z"
+  },
+  {
+    "id": "catalog-12",
+    "name": "كابل ألومنيوم 50 مم - تقيل",
+    "category": "كابلات ألومنيوم AL/PVC 0.6/1KV",
+    "price": 3922.99,
+    "updatedAt": "2026-12-03T14:16:15.496Z"
+  },
+  {
+    "id": "catalog-13",
+    "name": "كابل ألومنيوم 70 مم - خفيف",
+    "category": "كابلات ألومنيوم AL/PVC 0.6/1KV",
+    "price": 4199.98,
+    "updatedAt": "2026-12-03T14:16:15.496Z"
+  },
+  {
+    "id": "catalog-14",
+    "name": "كابل ألومنيوم 70 مم - وسط",
+    "category": "كابلات ألومنيوم AL/PVC 0.6/1KV",
+    "price": 5039.98,
+    "updatedAt": "2026-12-03T14:16:15.496Z"
+  },
+  {
+    "id": "catalog-15",
+    "name": "كابل ألومنيوم 70 مم - تقيل",
+    "category": "كابلات ألومنيوم AL/PVC 0.6/1KV",
+    "price": 6239.98,
+    "updatedAt": "2026-12-03T14:16:15.496Z"
+  },
+  {
+    "id": "catalog-16",
+    "name": "كابل ألومنيوم 95 مم - خفيف",
+    "category": "كابلات ألومنيوم AL/PVC 0.6/1KV",
+    "price": 0,
+    "updatedAt": "2026-12-03T14:16:15.496Z"
+  },
+  {
+    "id": "catalog-17",
+    "name": "كابل ألومنيوم 95 مم - وسط",
+    "category": "كابلات ألومنيوم AL/PVC 0.6/1KV",
+    "price": 0,
+    "updatedAt": "2026-12-03T14:16:15.496Z"
+  },
+  {
+    "id": "catalog-18",
+    "name": "كابل ألومنيوم 95 مم - تقيل",
+    "category": "كابلات ألومنيوم AL/PVC 0.6/1KV",
+    "price": 0,
+    "updatedAt": "2026-12-03T14:16:15.496Z"
+  },
+  {
+    "id": "catalog-19",
+    "name": "كابل ألومنيوم 120 مم - خفيف",
+    "category": "كابلات ألومنيوم AL/PVC 0.6/1KV",
+    "price": 0,
+    "updatedAt": "2026-12-03T14:16:15.496Z"
+  },
+  {
+    "id": "catalog-20",
+    "name": "كابل ألومنيوم 120 مم - وسط",
+    "category": "كابلات ألومنيوم AL/PVC 0.6/1KV",
+    "price": 0,
+    "updatedAt": "2026-12-03T14:16:15.496Z"
+  },
+  {
+    "id": "catalog-21",
+    "name": "كابل ألومنيوم 120 مم - تقيل",
+    "category": "كابلات ألومنيوم AL/PVC 0.6/1KV",
+    "price": 0,
+    "updatedAt": "2026-12-03T14:16:15.496Z"
+  },
+  {
+    "id": "catalog-22",
+    "name": "كابل نحاس مسلح 4x10",
+    "category": "كابلات نحاس ضغط منخفض CU/XLPE/PVC 0.6/1KV",
+    "price": 463
+  },
+  {
+    "id": "catalog-23",
+    "name": "كابل نحاس ترمو 4x10",
+    "category": "كابلات نحاس ضغط منخفض CU/XLPE/PVC 0.6/1KV",
+    "price": 416
+  },
+  {
+    "id": "catalog-24",
+    "name": "كابل نحاس مسلح 4x16",
+    "category": "كابلات نحاس ضغط منخفض CU/XLPE/PVC 0.6/1KV",
+    "price": 673
+  },
+  {
+    "id": "catalog-25",
+    "name": "كابل نحاس ترمو 4x16",
+    "category": "كابلات نحاس ضغط منخفض CU/XLPE/PVC 0.6/1KV",
+    "price": 614
+  },
+  {
+    "id": "catalog-26",
+    "name": "كابل نحاس مسلح 4x25",
+    "category": "كابلات نحاس ضغط منخفض CU/XLPE/PVC 0.6/1KV",
+    "price": 1129
+  },
+  {
+    "id": "catalog-27",
+    "name": "كابل نحاس ترمو 4x25",
+    "category": "كابلات نحاس ضغط منخفض CU/XLPE/PVC 0.6/1KV",
+    "price": 1069
+  },
+  {
+    "id": "catalog-28",
+    "name": "كابل نحاس مسلح 4x35",
+    "category": "كابلات نحاس ضغط منخفض CU/XLPE/PVC 0.6/1KV",
+    "price": 1525
+  },
+  {
+    "id": "catalog-29",
+    "name": "كابل نحاس ترمو 4x35",
+    "category": "كابلات نحاس ضغط منخفض CU/XLPE/PVC 0.6/1KV",
+    "price": 1434
+  },
+  {
+    "id": "catalog-30",
+    "name": "كابل نحاس مسلح 3x35+16",
+    "category": "كابلات نحاس ضغط منخفض CU/XLPE/PVC 0.6/1KV",
+    "price": 1426
+  },
+  {
+    "id": "catalog-31",
+    "name": "كابل نحاس ترمو 3x35+16",
+    "category": "كابلات نحاس ضغط منخفض CU/XLPE/PVC 0.6/1KV",
+    "price": 1327
+  },
+  {
+    "id": "catalog-32",
+    "name": "كابل نحاس مسلح 3x50+25",
+    "category": "كابلات نحاس ضغط منخفض CU/XLPE/PVC 0.6/1KV",
+    "price": 1940
+  },
+  {
+    "id": "catalog-33",
+    "name": "كابل نحاس ترمو 3x50+25",
+    "category": "كابلات نحاس ضغط منخفض CU/XLPE/PVC 0.6/1KV",
+    "price": 1806
+  },
+  {
+    "id": "catalog-34",
+    "name": "كابل نحاس مسلح 3x70+35",
+    "category": "كابلات نحاس ضغط منخفض CU/XLPE/PVC 0.6/1KV",
+    "price": 2732
+  },
+  {
+    "id": "catalog-35",
+    "name": "كابل نحاس ترمو 3x70+35",
+    "category": "كابلات نحاس ضغط منخفض CU/XLPE/PVC 0.6/1KV",
+    "price": 2594
+  },
+  {
+    "id": "catalog-36",
+    "name": "كابل نحاس مسلح 3x95+50",
+    "category": "كابلات نحاس ضغط منخفض CU/XLPE/PVC 0.6/1KV",
+    "price": 3505
+  },
+  {
+    "id": "catalog-37",
+    "name": "كابل نحاس ترمو 3x95+50",
+    "category": "كابلات نحاس ضغط منخفض CU/XLPE/PVC 0.6/1KV",
+    "price": 3366
+  },
+  {
+    "id": "catalog-38",
+    "name": "كابل نحاس مسلح 3x120+70",
+    "category": "كابلات نحاس ضغط منخفض CU/XLPE/PVC 0.6/1KV",
+    "price": 4475
+  },
+  {
+    "id": "catalog-39",
+    "name": "كابل نحاس ترمو 3x120+70",
+    "category": "كابلات نحاس ضغط منخفض CU/XLPE/PVC 0.6/1KV",
+    "price": 4277
+  },
+  {
+    "id": "catalog-40",
+    "name": "كابل نحاس مسلح 3x150+70",
+    "category": "كابلات نحاس ضغط منخفض CU/XLPE/PVC 0.6/1KV",
+    "price": 5346
+  },
+  {
+    "id": "catalog-41",
+    "name": "كابل نحاس ترمو 3x150+70",
+    "category": "كابلات نحاس ضغط منخفض CU/XLPE/PVC 0.6/1KV",
+    "price": 5148
+  },
+  {
+    "id": "catalog-42",
+    "name": "كابل نحاس مسلح 3x185+95",
+    "category": "كابلات نحاس ضغط منخفض CU/XLPE/PVC 0.6/1KV",
+    "price": 7128
+  },
+  {
+    "id": "catalog-43",
+    "name": "كابل نحاس ترمو 3x185+95",
+    "category": "كابلات نحاس ضغط منخفض CU/XLPE/PVC 0.6/1KV",
+    "price": 6902
+  },
+  {
+    "id": "catalog-44",
+    "name": "كابل نحاس مسلح 3x240+120",
+    "category": "كابلات نحاس ضغط منخفض CU/XLPE/PVC 0.6/1KV",
+    "price": 9148
+  },
+  {
+    "id": "catalog-45",
+    "name": "كابل نحاس ترمو 3x240+120",
+    "category": "كابلات نحاس ضغط منخفض CU/XLPE/PVC 0.6/1KV",
+    "price": 8965
+  },
+  {
+    "id": "catalog-46",
+    "name": "كابل نحاس مسلح 3x300+150",
+    "category": "كابلات نحاس ضغط منخفض CU/XLPE/PVC 0.6/1KV",
+    "price": 11484
+  },
+  {
+    "id": "catalog-47",
+    "name": "كابل نحاس ترمو 3x300+150",
+    "category": "كابلات نحاس ضغط منخفض CU/XLPE/PVC 0.6/1KV",
+    "price": 11155
+  },
+  {
+    "id": "catalog-48",
+    "name": "كابل نحاس ترمو شعر 16x2",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 329
+  },
+  {
+    "id": "catalog-49",
+    "name": "كابل نحاس ترمو شعر 16x3",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 456
+  },
+  {
+    "id": "catalog-50",
+    "name": "كابل نحاس ترمو شعر 16x4",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 614
+  },
+  {
+    "id": "catalog-51",
+    "name": "كابل نحاس ترمو شعر 25x4",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 1090
+  },
+  {
+    "id": "catalog-52",
+    "name": "كابل نحاس ترمو شعر 35x4",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 1505
+  },
+  {
+    "id": "catalog-53",
+    "name": "كابل نحاس ترمو شعر 50x4",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 2020
+  },
+  {
+    "id": "catalog-54",
+    "name": "كابل نحاس ترمو شعر 70x4",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 2970
+  },
+  {
+    "id": "catalog-55",
+    "name": "كابل نحاس ترمو شعر 95x4",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 3960
+  },
+  {
+    "id": "catalog-56",
+    "name": "كابل نحاس ترمو شعر 120x4",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 4831
+  },
+  {
+    "id": "catalog-57",
+    "name": "كابل نحاس ترمو شعر 150x4",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 5702
+  },
+  {
+    "id": "catalog-58",
+    "name": "كابل نحاس ترمو شعر 185x4",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 7366
+  },
+  {
+    "id": "catalog-59",
+    "name": "كابل نحاس ترمو شعر 240x4",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 9504
+  },
+  {
+    "id": "catalog-60",
+    "name": "كابل نحاس ترمو شعر 300x4",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 11880
+  },
+  {
+    "id": "catalog-61",
+    "name": "كابل نحاس ترمو شعر 2x5",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 139
+  },
+  {
+    "id": "catalog-62",
+    "name": "كابل نحاس ترمو شعر 2x7",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 198
+  },
+  {
+    "id": "catalog-63",
+    "name": "كابل نحاس ترمو شعر 4x5",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 238
+  },
+  {
+    "id": "catalog-64",
+    "name": "كابل نحاس ترمو شعر 6x5",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 337
+  },
+  {
+    "id": "catalog-65",
+    "name": "كابل نحاس ترمو شعر 10x5",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 594
+  },
+  {
+    "id": "catalog-66",
+    "name": "كابل نحاس ترمو شعر 16x5",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 792
+  },
+  {
+    "id": "catalog-67",
+    "name": "كابل نحاس ترمو شعر 1x2",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 1944
+  },
+  {
+    "id": "catalog-68",
+    "name": "كابل نحاس ترمو شعر 1.5x2",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 4258
+  },
+  {
+    "id": "catalog-69",
+    "name": "كابل نحاس ترمو شعر 1x3",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 3872
+  },
+  {
+    "id": "catalog-70",
+    "name": "كابل نحاس ترمو شعر 1x4",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 5017
+  },
+  {
+    "id": "catalog-71",
+    "name": "كابل نحاس ترمو شعر 2x2",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 3519
+  },
+  {
+    "id": "catalog-72",
+    "name": "كابل نحاس ترمو شعر 2x3",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 5202
+  },
+  {
+    "id": "catalog-73",
+    "name": "كابل نحاس ترمو شعر 2x4",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 6813
+  },
+  {
+    "id": "catalog-74",
+    "name": "كابل نحاس ترمو شعر 3x2",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 7207
+  },
+  {
+    "id": "catalog-75",
+    "name": "كابل نحاس ترمو شعر 3x3",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 10356
+  },
+  {
+    "id": "catalog-76",
+    "name": "كابل نحاس ترمو شعر 3x4",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 13326
+  },
+  {
+    "id": "catalog-77",
+    "name": "كابل نحاس ترمو شعر 4x2",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 9504
+  },
+  {
+    "id": "catalog-78",
+    "name": "كابل نحاس ترمو شعر 4x3",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 13326
+  },
+  {
+    "id": "catalog-79",
+    "name": "كابل نحاس ترمو شعر 4x4",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 17820
+  },
+  {
+    "id": "catalog-80",
+    "name": "كابل نحاس ترمو شعر 6x2",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 9774
+  },
+  {
+    "id": "catalog-81",
+    "name": "كابل نحاس ترمو شعر 6x3",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 18672
+  },
+  {
+    "id": "catalog-82",
+    "name": "كابل نحاس ترمو شعر 6x4",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 24948
+  },
+  {
+    "id": "catalog-83",
+    "name": "كابل نحاس ترمو شعر 10x2",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 227
+  },
+  {
+    "id": "catalog-84",
+    "name": "كابل نحاس ترمو شعر 10x3",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 317
+  },
+  {
+    "id": "catalog-85",
+    "name": "كابل نحاس ترمو شعر 10x4",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 436
+  },
+  {
+    "id": "catalog-86",
+    "name": "سلك نحاس معزول المدينة 1 مم",
+    "category": "أسلاك نحاس معزول CU/PVC 450/750V",
+    "price": 822
+  },
+  {
+    "id": "catalog-87",
+    "name": "سلك نحاس معزول المدينة 1.5 مم",
+    "category": "أسلاك نحاس معزول CU/PVC 450/750V",
+    "price": 1253
+  },
+  {
+    "id": "catalog-88",
+    "name": "سلك نحاس معزول المدينة 2 مم",
+    "category": "أسلاك نحاس معزول CU/PVC 450/750V",
+    "price": 1755
+  },
+  {
+    "id": "catalog-89",
+    "name": "سلك نحاس معزول المدينة 3 مم",
+    "category": "أسلاك نحاس معزول CU/PVC 450/750V",
+    "price": 2316
+  },
+  {
+    "id": "catalog-90",
+    "name": "سلك نحاس معزول المدينة 4 مم",
+    "category": "أسلاك نحاس معزول CU/PVC 450/750V",
+    "price": 3035
+  },
+  {
+    "id": "catalog-91",
+    "name": "سلك نحاس معزول المدينة 6 مم",
+    "category": "أسلاك نحاس معزول CU/PVC 450/750V",
+    "price": 4611
+  },
+  {
+    "id": "catalog-92",
+    "name": "سلك نحاس معزول المدينة 10 مم",
+    "category": "أسلاك نحاس معزول CU/PVC 450/750V",
+    "price": 7170
+  },
+  {
+    "id": "catalog-93",
+    "name": "سلك نحاس معزول المدينة 16 مم",
+    "category": "أسلاك نحاس معزول CU/PVC 450/750V",
+    "price": 10860
+  },
+  {
+    "id": "catalog-94",
+    "name": "سلك نحاس معزول MG 1 مم",
+    "category": "أسلاك نحاس معزول CU/PVC 450/750V",
+    "price": 740
+  },
+  {
+    "id": "catalog-95",
+    "name": "سلك نحاس معزول MG 1.5 مم",
+    "category": "أسلاك نحاس معزول CU/PVC 450/750V",
+    "price": 1127
+  },
+  {
+    "id": "catalog-96",
+    "name": "سلك نحاس معزول MG 2 مم",
+    "category": "أسلاك نحاس معزول CU/PVC 450/750V",
+    "price": 1580
+  },
+  {
+    "id": "catalog-97",
+    "name": "سلك نحاس معزول MG 3 مم",
+    "category": "أسلاك نحاس معزول CU/PVC 450/750V",
+    "price": 2084
+  },
+  {
+    "id": "catalog-98",
+    "name": "سلك نحاس معزول MG 4 مم",
+    "category": "أسلاك نحاس معزول CU/PVC 450/750V",
+    "price": 2731
+  },
+  {
+    "id": "catalog-99",
+    "name": "سلك نحاس معزول MG 6 مم",
+    "category": "أسلاك نحاس معزول CU/PVC 450/750V",
+    "price": 4150
+  },
+  {
+    "id": "catalog-100",
+    "name": "سلك نحاس معزول MG 10 مم",
+    "category": "أسلاك نحاس معزول CU/PVC 450/750V",
+    "price": 6453
+  },
+  {
+    "id": "catalog-101",
+    "name": "سلك نحاس معزول MG 16 مم",
+    "category": "أسلاك نحاس معزول CU/PVC 450/750V",
+    "price": 9774
+  },
+  {
+    "id": "catalog-102",
+    "name": "سلك نحاس معزول الأقصى 1 مم",
+    "category": "أسلاك نحاس معزول CU/PVC 450/750V",
+    "price": 1131
+  },
+  {
+    "id": "catalog-103",
+    "name": "سلك نحاس معزول الأقصى 1.5 مم",
+    "category": "أسلاك نحاس معزول CU/PVC 450/750V",
+    "price": 1368
+  },
+  {
+    "id": "catalog-104",
+    "name": "سلك نحاس معزول الأقصى 2 مم",
+    "category": "أسلاك نحاس معزول CU/PVC 450/750V",
+    "price": 1875
+  },
+  {
+    "id": "catalog-105",
+    "name": "سلك نحاس معزول الأقصى 3 مم",
+    "category": "أسلاك نحاس معزول CU/PVC 450/750V",
+    "price": 2634
+  },
+  {
+    "id": "catalog-106",
+    "name": "سلك نحاس معزول الأقصى 4 مم",
+    "category": "أسلاك نحاس معزول CU/PVC 450/750V",
+    "price": 3405
+  },
+  {
+    "id": "catalog-107",
+    "name": "سلك نحاس معزول الأقصى 6 مم",
+    "category": "أسلاك نحاس معزول CU/PVC 450/750V",
+    "price": 5130
+  },
+  {
+    "id": "catalog-108",
+    "name": "سلك نحاس معزول الأقصى 10 مم",
+    "category": "أسلاك نحاس معزول CU/PVC 450/750V",
+    "price": 8379
+  },
+  {
+    "id": "catalog-109",
+    "name": "سلك نحاس معزول الأقصى 16 مم",
+    "category": "أسلاك نحاس معزول CU/PVC 450/750V",
+    "price": 13206
+  },
+  {
+    "id": "catalog-110",
+    "name": "سلك نحاس معزول الأقصى 25 مم",
+    "category": "أسلاك نحاس معزول CU/PVC 450/750V",
+    "price": 22422
+  },
+  {
+    "id": "catalog-111",
+    "name": "سلك نحاس معزول الأقصى 35 مم",
+    "category": "أسلاك نحاس معزول CU/PVC 450/750V",
+    "price": 29502
+  },
+  {
+    "id": "catalog-112",
+    "name": "سلك نحاس معزول الأقصى 50 مم",
+    "category": "أسلاك نحاس معزول CU/PVC 450/750V",
+    "price": 460
+  },
+  {
+    "id": "catalog-113",
+    "name": "سلك نحاس معزول الأقصى 70 مم",
+    "category": "أسلاك نحاس معزول CU/PVC 450/750V",
+    "price": 614
+  },
+  {
+    "id": "catalog-114",
+    "name": "سلك نحاس معزول الأقصى 95 مم",
+    "category": "أسلاك نحاس معزول CU/PVC 450/750V",
+    "price": 863
+  },
+  {
+    "id": "catalog-115",
+    "name": "سلك نحاس معزول الأقصى 120 مم",
+    "category": "أسلاك نحاس معزول CU/PVC 450/750V",
+    "price": 1038
+  },
+  {
+    "id": "catalog-116",
+    "name": "سلك نحاس معزول الأقصى 150 مم",
+    "category": "أسلاك نحاس معزول CU/PVC 450/750V",
+    "price": 1307
+  },
+  {
+    "id": "catalog-117",
+    "name": "سلك نحاس معزول الأقصى 185 مم",
+    "category": "أسلاك نحاس معزول CU/PVC 450/750V",
+    "price": 1584
+  },
+  {
+    "id": "catalog-118",
+    "name": "سلك نحاس معزول الأقصى 240 مم",
+    "category": "أسلاك نحاس معزول CU/PVC 450/750V",
+    "price": 21319
+  },
+  {
+    "id": "catalog-119",
+    "name": "سلك نحاس معزول جراند جدة 1 مم",
+    "category": "أسلاك نحاس معزول CU/PVC 450/750V",
+    "price": 0
+  },
+  {
+    "id": "catalog-120",
+    "name": "سلك نحاس معزول جراند جدة 1.5 مم",
+    "category": "أسلاك نحاس معزول CU/PVC 450/750V",
+    "price": 896
+  },
+  {
+    "id": "catalog-121",
+    "name": "سلك نحاس معزول جراند جدة 2 مم",
+    "category": "أسلاك نحاس معزول CU/PVC 450/750V",
+    "price": 1317
+  },
+  {
+    "id": "catalog-122",
+    "name": "سلك نحاس معزول جراند جدة 3 مم",
+    "category": "أسلاك نحاس معزول CU/PVC 450/750V",
+    "price": 1818
+  },
+  {
+    "id": "catalog-123",
+    "name": "سلك نحاس معزول جراند جدة 4 مم",
+    "category": "أسلاك نحاس معزول CU/PVC 450/750V",
+    "price": 2389
+  },
+  {
+    "id": "catalog-124",
+    "name": "سلك نحاس معزول جراند جدة 6 مم",
+    "category": "أسلاك نحاس معزول CU/PVC 450/750V",
+    "price": 3353
+  },
+  {
+    "id": "catalog-125",
+    "name": "سلك نحاس معزول جراند جدة 10 مم",
+    "category": "أسلاك نحاس معزول CU/PVC 450/750V",
+    "price": 6453
+  },
+  {
+    "id": "catalog-126",
+    "name": "سلك نحاس معزول جراند جدة 16 مم",
+    "category": "أسلاك نحاس معزول CU/PVC 450/750V",
+    "price": 9774
+  },
+  {
+    "id": "catalog-127",
+    "name": "سلك نحاس مجدول شعر 0.5x2",
+    "category": "سلك نحاس مجدول CU/PVC",
+    "price": 472.5
+  },
+  {
+    "id": "catalog-128",
+    "name": "سلك نحاس مجدول شعر 1x2",
+    "category": "سلك نحاس مجدول CU/PVC",
+    "price": 772.5
+  },
+  {
+    "id": "catalog-129",
+    "name": "سلك نحاس مجدول شعر 2x2",
+    "category": "سلك نحاس مجدول CU/PVC",
+    "price": 0
+  },
+  {
+    "id": "catalog-130",
+    "name": "كابل نحاس ترمو شعر 1x2 - خفيف",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 1020.75
+  },
+  {
+    "id": "catalog-131",
+    "name": "كابل نحاس ترمو شعر 2x2 - خفيف",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 1752
+  },
+  {
+    "id": "catalog-132",
+    "name": "كابل نحاس ترمو شعر 3x2 - خفيف",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 2685
+  },
+  {
+    "id": "catalog-133",
+    "name": "كابل نحاس ترمو شعر 4x2 - خفيف",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 3459
+  },
+  {
+    "id": "catalog-134",
+    "name": "كابل نحاس ترمو شعر 6x2 - خفيف",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 4740
+  },
+  {
+    "id": "catalog-135",
+    "name": "كابل نحاس ترمو شعر 1x2 - المدينة وسط",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 1390.5
+  },
+  {
+    "id": "catalog-136",
+    "name": "كابل نحاس ترمو شعر 2x2 - المدينة وسط",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 2461.5
+  },
+  {
+    "id": "catalog-137",
+    "name": "كابل نحاس ترمو شعر 3x2 - المدينة وسط",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 3655.5
+  },
+  {
+    "id": "catalog-138",
+    "name": "كابل نحاس ترمو شعر 4x2 - المدينة وسط",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 4708.5
+  },
+  {
+    "id": "catalog-139",
+    "name": "كابل نحاس ترمو شعر 6x2 - المدينة وسط",
+    "category": "كابلات نحاس ترمو شعر CU/PVC/PVC 0.6/1KV",
+    "price": 6936
+  }
+]
