@@ -3,12 +3,14 @@ import type { RefObject } from "react";
 import type { Invoice } from "@/lib/invoices";
 import { getInvoiceDiscountPercent } from "@/lib/invoice-discount";
 import { saleUnitLabel } from "@/lib/products";
-import { Facebook, MessageCircle, Phone } from "lucide-react";
+import { Eye, EyeOff, Facebook, MessageCircle, Phone } from "lucide-react";
 import companyLogo from "../WhatsApp Image 2026-11-18 at 3.39.14 PM.jpeg";
 
 type InvoiceTemplateProps = {
   invoice: Invoice;
   invoiceRef: RefObject<HTMLElement | null>;
+  totalVisible?: boolean;
+  onToggleTotalVisibility?: () => void;
 };
 
 const amount = (value: number) => new Intl.NumberFormat("en-EG", {
@@ -25,7 +27,7 @@ const englishDate = (value: string) => new Intl.DateTimeFormat("en-GB", {
   day: "2-digit", month: "short", year: "numeric",
 }).format(new Date(value));
 
-export default function InvoiceTemplate({ invoice, invoiceRef }: InvoiceTemplateProps) {
+export default function InvoiceTemplate({ invoice, invoiceRef, totalVisible = false, onToggleTotalVisibility }: InvoiceTemplateProps) {
   const discountPercent = getInvoiceDiscountPercent(invoice);
 
   return <article className="invoice-paper" ref={invoiceRef} dir="rtl">
@@ -78,10 +80,11 @@ export default function InvoiceTemplate({ invoice, invoiceRef }: InvoiceTemplate
         {discountPercent > 0 && <span>الخصم: {percent(discountPercent)}%</span>}
         <span>Total Amount</span>
       </div>
-      <div className="invoice-total-amount">
-        <strong dir="ltr">{amount(invoice.total)}</strong>
+      <div className="invoice-total-amount invoice-total-screen no-print">
+        <div className="invoice-total-screen-value"><strong dir="ltr">{totalVisible ? amount(invoice.total) : "••••••"}</strong>{onToggleTotalVisibility && <button className="invoice-total-visibility" type="button" onClick={onToggleTotalVisibility} aria-label={totalVisible ? "إخفاء إجمالي الفاتورة" : "إظهار إجمالي الفاتورة"} title={totalVisible ? "إخفاء الإجمالي" : "إظهار الإجمالي"}>{totalVisible ? <EyeOff size={18}/> : <Eye size={18}/>}</button>}</div>
         <span>جنيه مصري / EGP</span>
       </div>
+      <div className="invoice-total-amount invoice-print-total"><strong dir="ltr">{amount(invoice.total)}</strong><span>جنيه مصري / EGP</span></div>
     </section>
 
     <div className="invoice-thanks">شكرًا لاختياركم <strong>Beta Power</strong></div>

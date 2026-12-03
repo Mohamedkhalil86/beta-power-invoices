@@ -3,14 +3,17 @@
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Plus, Search, FileText, Wallet, CalendarDays, Eye, MessageCircle, Printer, X, Trash2, Check, ReceiptText, Pencil, AlertTriangle, LogOut } from "lucide-react";
+import { Plus, Search, FileText, Wallet, CalendarDays, Eye, EyeOff, MessageCircle, Printer, X, Trash2, Check, ReceiptText, Pencil, AlertTriangle, LogOut } from "lucide-react";
 import { toast } from "sonner";
+import { createClient } from "@supabase/supabase-js";
 import companyLogo from "../WhatsApp Image 2026-11-18 at 3.39.14 PM.jpeg";
 import InvoiceTemplate from "./InvoiceTemplate";
 import { getSupabaseBrowserClient } from "@/lib/supabase-browser";
 import Link from "next/link";
 import { fetchProducts, saleUnitLabel, type Product, type SaleUnit } from "@/lib/products";
 import { deleteCloudInvoice, fetchCloudInvoices, isSupabaseConfigured, saveCloudInvoice, updateCloudInvoice, type Invoice, type InvoiceItem } from "@/lib/invoices";
+import { supabasePublishableKey, supabaseUrl } from "@/lib/supabase-config";
+import { canUnlockInvoiceTotal } from "@/lib/total-unlock";
 
 const STORAGE_KEY = "beta-power-invoices-v1";
 const fmt = (n: number) => new Intl.NumberFormat("ar-EG", { style: "currency", currency: "EGP", maximumFractionDigits: 2 }).format(n || 0);
@@ -32,6 +35,14 @@ export default function Home() {
   const [ready, setReady] = useState(false);
   const [search, setSearch] = useState("");
   const [dateFilter, setDateFilter] = useState<"all" | "day" | "month" | "year">("all");
+  const [invoiceCountVisible, setInvoiceCountVisible] = useState(false);
+  const [invoiceValueVisible, setInvoiceValueVisible] = useState(false);
+  const [totalUnlockOpen, setTotalUnlockOpen] = useState(false);
+  const [totalUnlockTarget, setTotalUnlockTarget] = useState<"count" | "value" | null>(null);
+  const [totalPassword, setTotalPassword] = useState("");
+  const [totalPasswordVisible, setTotalPasswordVisible] = useState(false);
+  const [totalUnlockError, setTotalUnlockError] = useState("");
+  const [checkingTotalPassword, setCheckingTotalPassword] = useState(false);
   const [selectedDay, setSelectedDay] = useState(() => {
     const now = new Date();
     return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
@@ -98,6 +109,86 @@ export default function Home() {
   const draftSubtotal = items.reduce((sum, item) => sum + Number(item.quantity || 0) * Number(item.price || 0) * (1-Number(item.itemDiscountPercent||0)/100), 0);
   const draftDiscount = draftSubtotal * Number(invoiceDiscountPercent || 0) / 100;
   const draftTotal = draftSubtotal - draftDiscount;
+  const openTotalUnlock = (target: "count" | "value") => {
+    setTotalUnlockTarget(target);
+    setTotalPassword("");
+    setTotalPasswordVisible(false);
+    setTotalUnlockError("");
+    setTotalUnlockOpen(true);
+  };
+  const closeTotalUnlock = () => {
+    if (checkingTotalPassword) return;
+    setTotalUnlockOpen(false);
+    setTotalUnlockTarget(null);
+    setTotalPassword("");
+    setTotalPasswordVisible(false);
+    setTotalUnlockError("");
+  };
+  const verifyTotalPassword = async () => {
+    if (!totalPassword) {
+      setTotalUnlockError("أدخل كلمة مرور حسابك للمتابعة.");
+      return;
+    }
+    setCheckingTotalPassword(true);
+    setTotalUnlockError("");
+    try {
+      const appClient = getSupabaseBrowserClient();
+      const { data: { user: currentUser }, error: userError } = await appClient.auth.getUser();
+      if (userError || !currentUser?.id || !currentUser.email) {
+        setTotalUnlockError("تعذر التحقق من جلسة المستخدم الحالية. سجّل الدخول مجددًا.");
+        return;
+      }
+
+      const verificationClient = createClient(supabaseUrl, supabasePublishableKey, {
+        auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false },
+      });
+      const { data: verified, error: verificationError } = await verificationClient.auth.signInWithPassword({
+        email: currentUser.email,
+        password: totalPassword,
+      });
+      if (verificationError || verified.user?.id !== currentUser.id) {
+        setTotalUnlockError("كلمة المرور غير صحيحة أو تعذر إكمال التحقق.");
+        return;
+      }
+
+      const [verificationAalResult, currentAalResult, currentUserResult] = await Promise.all([
+        verificationClient.auth.mfa.getAuthenticatorAssuranceLevel(),
+        appClient.auth.mfa.getAuthenticatorAssuranceLevel(),
+        appClient.auth.getUser(),
+      ]);
+      if (verificationAalResult.error || currentAalResult.error || currentUserResult.error
+        || currentUserResult.data.user?.id !== currentUser.id) {
+        setTotalUnlockError("تعذر التحقق من أمان الجلسة الحالية. حاول مرة أخرى.");
+        return;
+      }
+
+      const verificationAal = verificationAalResult.data;
+      const currentAal = currentAalResult.data;
+      if (!canUnlockInvoiceTotal({
+        passwordVerified: true,
+        currentUserId: currentUser.id,
+        verifiedUserId: verified.user.id,
+        verificationCurrentLevel: verificationAal.currentLevel,
+        verificationNextLevel: verificationAal.nextLevel,
+        activeSessionLevel: currentAal.currentLevel,
+      })) {
+        setTotalUnlockError("هذا الحساب يتطلب تحققًا إضافيًا. أكمل التحقق الثنائي عند تسجيل الدخول ثم أعد المحاولة.");
+        return;
+      }
+
+      if (totalUnlockTarget === "count") setInvoiceCountVisible(true);
+      if (totalUnlockTarget === "value") setInvoiceValueVisible(true);
+      setTotalUnlockOpen(false);
+      setTotalUnlockTarget(null);
+      setTotalPassword("");
+      setTotalPasswordVisible(false);
+    } catch {
+      setTotalUnlockError("تعذر الاتصال بخدمة التحقق. حاول مرة أخرى.");
+    } finally {
+      setCheckingTotalPassword(false);
+      setTotalPassword("");
+    }
+  };
   const updateItem = (id: string, key: "name" | "quantity" | "price" | "saleUnit" | "itemDiscountPercent", value: string) => setItems((current) => current.map((item) => {
     if (item.id !== id) return item;
     if (key === "name") return { ...item, name: value };
@@ -271,7 +362,10 @@ export default function Home() {
         margin: 10,
         filename: `${invoice.number}.pdf`,
         image: { type: "jpeg", quality: 0.98 },
-        html2canvas: { scale: 2, useCORS: true, logging: false },
+        html2canvas: { scale: 2, useCORS: true, logging: false, onclone: (clonedDocument: Document) => {
+          clonedDocument.querySelectorAll<HTMLElement>(".invoice-total-screen").forEach((element) => { element.style.display = "none"; });
+          clonedDocument.querySelectorAll<HTMLElement>(".invoice-print-total").forEach((element) => { element.style.display = "flex"; });
+        } },
         pagebreak: { mode: ["css", "legacy"], avoid: ".invoice-contact-grid" },
         jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
       }).from(source).outputPdf("blob") as Blob;
@@ -295,10 +389,17 @@ export default function Home() {
     <header className="topbar no-print"><div className="brand"><div className="brand-mark logo-frame navbar-logo"><Image src={companyLogo} alt="شعار Beta Power" priority/></div><div><div className="brand-name">Beta Power</div><div className="brand-sub">إدارة الفواتير</div></div></div><div className="profile"><div className="avatar">م</div><span>Mahmoud Hany</span></div><button className="logout-button" type="button" onClick={() => void signOut()}><LogOut size={16}/> تسجيل الخروج</button></header><nav className="no-print" style={{paddingTop:12}}><Link className="secondary" href="/prices">قائمة الأسعار</Link></nav>
     <section className="welcome no-print"><div><h1>إدارة الفواتير</h1><p>تابع فواتيرك وأنشئ فاتورة جديدة بكل سهولة.</p></div><button className="primary" onClick={startCreate}><Plus size={18}/> إنشاء فاتورة جديدة</button></section>
     <section className="stats no-print">
-      <div className="stat"><div><div className="stat-label">إجمالي الفواتير</div><div className="stat-value">{filtered.length}</div></div><div className="stat-icon"><ReceiptText size={20}/></div></div>
-      <div className="stat"><div><div className="stat-label">إجمالي قيمة الفواتير</div><div className="stat-value" style={{fontSize:19}}>{fmt(totalValue)}</div></div><div className="stat-icon"><Wallet size={20}/></div></div>
+      <div className="stat"><div><div className="stat-label">إجمالي الفواتير</div><div className="stat-value total-value-row" aria-live="polite"><span>{invoiceCountVisible ? filtered.length : "••••"}</span><button className="total-visibility-button" type="button" onClick={() => invoiceCountVisible ? setInvoiceCountVisible(false) : openTotalUnlock("count")} aria-label={invoiceCountVisible ? "إخفاء عدد الفواتير" : "إظهار عدد الفواتير"} title={invoiceCountVisible ? "إخفاء العدد" : "إظهار العدد"}>{invoiceCountVisible ? <EyeOff size={19}/> : <Eye size={19}/>}</button></div></div><div className="stat-icon"><ReceiptText size={20}/></div></div>
+      <div className="stat"><div><div className="stat-label">إجمالي قيمة الفواتير</div><div className="stat-value total-value-row" style={{fontSize:19}} aria-live="polite"><span>{invoiceValueVisible ? fmt(totalValue) : "••••"}</span><button className="total-visibility-button" type="button" onClick={() => invoiceValueVisible ? setInvoiceValueVisible(false) : openTotalUnlock("value")} aria-label={invoiceValueVisible ? "إخفاء إجمالي قيمة الفواتير" : "إظهار إجمالي قيمة الفواتير"} title={invoiceValueVisible ? "إخفاء القيمة" : "إظهار القيمة"}>{invoiceValueVisible ? <EyeOff size={19}/> : <Eye size={19}/>}</button></div></div><div className="stat-icon"><Wallet size={20}/></div></div>
       <div className="stat"><div><div className="stat-label">آخر فاتورة</div><div className="stat-value" style={{fontSize:17}}>{invoices[0] ? dateFmt(invoices[0].date) : "—"}</div></div><div className="stat-icon"><CalendarDays size={20}/></div></div>
     </section>
+    {totalUnlockOpen && <div className="overlay no-print" onMouseDown={(event) => { if (event.target === event.currentTarget) closeTotalUnlock(); }}><section className="modal total-unlock-modal" role="dialog" aria-modal="true" aria-labelledby="total-unlock-title">
+      <div className="modal-head"><div><h2 id="total-unlock-title">{totalUnlockTarget === "value" ? "إظهار إجمالي قيمة الفواتير" : "إظهار عدد الفواتير"}</h2><p className="total-unlock-subtitle">أكّد هويتك بكلمة مرور حسابك الحالي</p></div><button className="close" type="button" disabled={checkingTotalPassword} onClick={closeTotalUnlock} aria-label="إغلاق"><X size={20}/></button></div>
+      <form onSubmit={(event) => { event.preventDefault(); void verifyTotalPassword(); }}>
+        <div className="modal-body"><label className="field-label" htmlFor="total-unlock-password">كلمة المرور</label><div className="password-input-row"><input id="total-unlock-password" className="text-input" type={totalPasswordVisible ? "text" : "password"} autoComplete="current-password" autoFocus value={totalPassword} onChange={(event) => { setTotalPassword(event.target.value); setTotalUnlockError(""); }} disabled={checkingTotalPassword}/><button className="password-visibility-button" type="button" onClick={() => setTotalPasswordVisible((visible) => !visible)} disabled={checkingTotalPassword} aria-label={totalPasswordVisible ? "إخفاء كلمة المرور" : "إظهار كلمة المرور"}>{totalPasswordVisible ? <EyeOff size={18}/> : <Eye size={18}/>}</button></div>{totalUnlockError && <p className="error" role="alert">{totalUnlockError}</p>}</div>
+        <div className="modal-foot"><button className="primary" type="submit" disabled={checkingTotalPassword}>{checkingTotalPassword ? "جارٍ التحقق..." : "تأكيد"}</button><button className="secondary" type="button" disabled={checkingTotalPassword} onClick={closeTotalUnlock}>إلغاء</button></div>
+      </form>
+    </section></div>}
     <section className="panel no-print"><div className="panel-head"><div><h2>الفواتير</h2><p>جميع الفواتير التي تم إنشاؤها</p></div><label className="search"><Search size={17}/><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="ابحث برقم الفاتورة أو اسم العميل" aria-label="ابحث في الفواتير"/></label></div>      <div className="date-filter" aria-label="Invoice date filter">
         <label>الفترة <select value={dateFilter} onChange={(event) => setDateFilter(event.target.value as typeof dateFilter)}><option value="all">الكل</option><option value="day">يوم</option><option value="month">شهر</option><option value="year">سنة</option></select></label>
         {dateFilter === "day" && <label>اختر اليوم <input type="date" value={selectedDay} onChange={(event) => setSelectedDay(event.target.value)}/></label>}
@@ -337,6 +438,6 @@ export default function Home() {
 
         {pendingDelete && <div className="overlay" onMouseDown={(event) => { if (event.target === event.currentTarget) closeDeleteModal(); }}><section className="modal confirm-modal" role="alertdialog" aria-modal="true" aria-labelledby="delete-title" aria-describedby="delete-description"><div className="modal-head"><div className="confirm-heading"><div className="confirm-icon"><AlertTriangle size={22}/></div><div><h2 id="delete-title">تأكيد حذف الفاتورة</h2><p>أدخل كلمة مرور حسابك للمتابعة</p></div></div><button className="close" type="button" onClick={closeDeleteModal} disabled={deleting} aria-label="إغلاق"><X size={20}/></button></div><form className="delete-form" onSubmit={(event) => { event.preventDefault(); void removeInvoice(); }}><div className="modal-body"><p id="delete-description" className="confirm-copy">{bulkDeleteIds.length > 1 ? `سيتم حذف ${bulkDeleteIds.length} فواتير محددة.` : <>الفاتورة <strong>{pendingDelete.number}</strong> الخاصة بالعميل <strong>{pendingDelete.client}</strong></>}</p><label className="field-label delete-password-label" htmlFor="delete-password">كلمة المرور الحالية</label><input id="delete-password" className="text-input" type="password" autoComplete="current-password" autoFocus value={deletePassword} onChange={(event) => { setDeletePassword(event.target.value); setDeleteError(""); }} placeholder="أدخل كلمة مرور حسابك" aria-describedby={deleteError ? "delete-password-error" : undefined}/>{deleteError && <p id="delete-password-error" className="error delete-password-error" role="alert">{deleteError}</p>}</div><div className="modal-foot"><button className="danger-button" type="submit" disabled={deleting}>{deleting ? "جارٍ التحقق والحذف..." : "تأكيد وحذف"}</button><button className="secondary" type="button" disabled={deleting} onClick={closeDeleteModal}>إلغاء</button></div></form></section></div>}
 
-    {selected && <div className="overlay" onMouseDown={(e) => { if (e.target === e.currentTarget) setSelected(null); }}><section className="modal detail-modal" role="dialog" aria-modal="true" aria-label="تفاصيل الفاتورة"><div className="modal-head no-print"><h2>تفاصيل الفاتورة</h2><div style={{display:"flex",gap:12,alignItems:"center"}}><button className="close" title="طباعة" aria-label="طباعة الفاتورة" onClick={() => window.print()}><Printer size={19}/></button><button className="close" onClick={() => setSelected(null)} aria-label="إغلاق"><X size={20}/></button></div></div><InvoiceTemplate invoice={selected} invoiceRef={printableInvoice}/><div className="modal-foot no-print"><button className="secondary" onClick={() => startEdit(selected)}><Pencil size={16}/> تعديل الفاتورة</button><button className="primary" disabled={sharing} onClick={() => void shareInvoicePdf(selected)}><MessageCircle size={17}/> {sharing ? "جارٍ تجهيز PDF…" : "مشاركة PDF عبر واتساب"}</button><button className="secondary" onClick={() => window.print()}><Printer size={16}/> طباعة</button></div></section></div>}
+    {selected && <div className="overlay" onMouseDown={(e) => { if (e.target === e.currentTarget) setSelected(null); }}><section className="modal detail-modal" role="dialog" aria-modal="true" aria-label="تفاصيل الفاتورة"><div className="modal-head no-print"><h2>تفاصيل الفاتورة</h2><div style={{display:"flex",gap:12,alignItems:"center"}}><button className="close" title="طباعة" aria-label="طباعة الفاتورة" onClick={() => window.print()}><Printer size={19}/></button><button className="close" onClick={() => setSelected(null)} aria-label="إغلاق"><X size={20}/></button></div></div><InvoiceTemplate invoice={selected} invoiceRef={printableInvoice} totalVisible/><div className="modal-foot no-print"><button className="secondary" onClick={() => startEdit(selected)}><Pencil size={16}/> تعديل الفاتورة</button><button className="primary" disabled={sharing} onClick={() => void shareInvoicePdf(selected)}><MessageCircle size={17}/> {sharing ? "جارٍ تجهيز PDF…" : "مشاركة PDF عبر واتساب"}</button><button className="secondary" onClick={() => window.print()}><Printer size={16}/> طباعة</button></div></section></div>}
   </main>;
 }

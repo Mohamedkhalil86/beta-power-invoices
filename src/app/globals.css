@@ -237,6 +237,21 @@ button { cursor: pointer; }
   .invoice-form-modal .item-row > select.text-input { padding-inline:7px; font-size:12px; }
   .invoice-form-modal .item-total { font-size:12px; }
 }
+
+.total-value-row { display:flex; align-items:center; gap:9px; min-height:36px; }
+.total-visibility-button,.password-visibility-button { display:inline-grid; place-items:center; border:0; border-radius:8px; color:var(--teal); background:transparent; }
+.total-visibility-button { width:34px; height:34px; flex:none; }
+.total-visibility-button:hover,.password-visibility-button:hover { background:#eaf6f2; }
+.total-visibility-button:disabled,.password-visibility-button:disabled { cursor:wait; opacity:.55; }
+.total-unlock-modal { width:min(460px,100%); }
+.total-unlock-subtitle { margin:5px 0 0; color:var(--muted); font-size:12px; }
+.password-input-row { position:relative; }
+.password-input-row > input { padding-left:48px; }
+.password-visibility-button { position:absolute; left:8px; top:50%; width:34px; height:34px; transform:translateY(-50%); }
+@media(max-width:600px) {
+  .total-unlock-modal .modal-body { padding:20px 16px; }
+  .total-unlock-modal .modal-head,.total-unlock-modal .modal-foot { padding-inline:17px; }
+}
 .invoice-contact-card { display:flex; align-items:center; justify-content:center; text-align:center; flex-wrap:wrap; }
 .invoice-contact-card > div { display:flex; align-items:center; justify-content:center; text-align:center; flex-wrap:wrap; }
 .invoice-contact-glyph { width:32px; height:32px; flex-shrink:0; display:block; }
@@ -304,3 +319,30 @@ button { cursor: pointer; }
 .invoice-contact-card > div { position:relative; z-index:1; min-height:36px; overflow:visible !important; }
 .invoice-contact-card a.invoice-contact-value { position:relative; z-index:2; min-height:18px; -webkit-text-fill-color:#142238; }
 .invoice-contact-card a.invoice-facebook-link { min-height:30px; -webkit-text-fill-color:#142238; }
+
+.invoice-total-cell { white-space:nowrap; }
+.invoice-total-cell > span { display:inline-block; min-width:62px; text-align:center; }
+.invoice-total-visibility { display:inline-grid; place-items:center; width:30px; height:30px; margin-inline-start:6px; border:0; border-radius:7px; color:var(--teal); background:transparent; vertical-align:middle; }
+.invoice-total-visibility:hover { background:#eaf6f2; }
+.invoice-total-screen-value { display:flex; align-items:center; gap:7px; }
+.invoice-total-screen-value > strong { min-width:110px; text-align:left; }
+.invoice-print-total { display:none; }
+@media print {
+  .invoice-total-screen { display:none !important; }
+  .invoice-print-total { display:flex !important; }
+}
+
+.total-value-row { display:flex; align-items:center; gap:9px; min-height:36px; }
+.total-visibility-button,.password-visibility-button { display:inline-grid; place-items:center; border:0; border-radius:8px; color:var(--teal); background:transparent; }
+.total-visibility-button { width:34px; height:34px; flex:none; }
+.total-visibility-button:hover,.password-visibility-button:hover { background:#eaf6f2; }
+.total-visibility-button:disabled,.password-visibility-button:disabled { cursor:wait; opacity:.55; }
+.total-unlock-modal { width:min(460px,100%); }
+.total-unlock-subtitle { margin:5px 0 0; color:var(--muted); font-size:12px; }
+.password-input-row { position:relative; }
+.password-input-row > input { padding-left:48px; }
+.password-visibility-button { position:absolute; left:8px; top:50%; width:34px; height:34px; transform:translateY(-50%); }
+@media(max-width:600px) {
+  .total-unlock-modal .modal-body { padding:20px 16px; }
+  .total-unlock-modal .modal-head,.total-unlock-modal .modal-foot { padding-inline:17px; }
+}
